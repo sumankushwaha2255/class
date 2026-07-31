@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ed-Tech Application</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      width: 500px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h2 {
+      color: #333;
+    }
+    #question {
+      font-size: 18px;
+      margin: 20px 0;
+    }
+    .option-btn {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .option-btn:hover {
+      background: #0056b3;
+    }
+    #nextBtn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #nextBtn:hover {
+      background: #1e7e34;
+    }
+    #result {
+      font-size: 20px;
+      margin-top: 20px;
+      font-weight: bold;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome to Ed-Tech Application</h2>
+    <p id="question"></p>
+    <div id="options"></div>
+    <button id="nextBtn" onclick="nextQuestion()">Next</button>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "HTML ka full form kya hai?",
+        options: ["Hyper Text Markup Language", "High Text Machine Language", "Hyperlinks Text Markup Language"],
+        answer: "Hyper Text Markup Language"
+      },
+      {
+        question: "CSS ka use kis liye hota hai?",
+        options: ["Styling", "Database", "Programming"],
+        answer: "Styling"
+      },
+      {
+        question: "JavaScript mainly kahan use hota hai?",
+        options: ["Frontend", "Backend", "Styling"],
+        answer: "Frontend"
+      },
+      {
+        question: "React ek ___ hai?",
+        options: ["Library", "Framework", "Database"],
+        answer: "Library"
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    function loadQuestion() {
+      document.getElementById("question").innerText = quizData[current].question;
+      let optionsHTML = "";
+      quizData[current].options.forEach(opt => {
+        optionsHTML += `<button class="option-btn" onclick="checkAnswer('${opt}')">${opt}</button>`;
+      });
+      document.getElementById("options").innerHTML = optionsHTML;
+    }
+
+    function checkAnswer(selected) {
+      if (selected === quizData[current].answer) {
+        score++;
+        alert("✅ Correct!");
+      } else {
+        alert("❌ Wrong!");
+      }
+    }
+
+    function nextQuestion() {
+      current++;
+      if (current < quizData.length) {
+        loadQuestion();
+      } else {
+        document.getElementById("result").innerText = `Quiz Finished! Your Score: ${score}/${quizData.length}`;
+        document.getElementById("options").innerHTML = "";
+        document.getElementById("question").innerText = "";
+        document.getElementById("nextBtn").style.display = "none";
+      }
+    }
+
+    // Start quiz
+    loadQuestion();
+  </script>
+</body>
+</html>
